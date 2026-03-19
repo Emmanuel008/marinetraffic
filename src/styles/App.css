@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #F5F7FA;
+  color: #0B1F3A;
+  min-height: 100vh;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+/* ── Rope divider utility (reusable across sections) ── */
+.rope-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 48px 0;
+  color: #D4AF37;
+  font-size: 1.2rem;
+}
+
+.rope-divider::before,
+.rope-divider::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    #0B1F3A 0px,
+    #D4AF37 6px,
+    #0B1F3A 12px
+  );
+  opacity: 0.5;
+}

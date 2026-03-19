@@ -1,0 +1,371 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+/* ── Navbar base ── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background-color: #ffffff;
+  background-image: none;
+  border-bottom: 3px solid #D4AF37;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Top strip — same solid color as navbar */
+.navbar::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background-color: #ffffff;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Logo ── */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: transparent;
+  mix-blend-mode: multiply;
+  filter: sepia(10%) contrast(1.05);
+  transition: filter 0.3s ease;
+}
+
+.navbar-logo:hover .logo-img {
+  filter: sepia(30%) contrast(1.1) brightness(1.2);
+}
+
+/* ── Brand text beside logo ── */
+.navbar-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 12px;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #0B1F3A;
+  transition: color 0.25s ease;
+}
+
+.brand-tagline {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  color: #5a6c7d;
+  transition: color 0.25s ease;
+  text-align: center;
+}
+
+.navbar-logo:hover .brand-name {
+  color: #D4AF37;
+}
+
+.navbar-logo:hover .brand-tagline {
+  color: #0B1F3A;
+}
+
+/* ── Nav links (underline-on-hover style) ── */
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links li a {
+  display: block;
+  padding: 10px 16px;
+  color: #0B1F3A;
+  text-decoration: none;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-links li a::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 6px;
+  height: 2px;
+  background: linear-gradient(90deg, #0B1F3A, #D4AF37);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+  border-radius: 1px;
+}
+
+.nav-links li a:hover {
+  color: #D4AF37;
+}
+
+.nav-links li a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ── Tracking dropdown ── */
+.nav-item-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 16px;
+  color: #0B1F3A;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-dropdown-trigger::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 6px;
+  height: 2px;
+  background: linear-gradient(90deg, #0B1F3A, #D4AF37);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+  border-radius: 1px;
+}
+
+.nav-dropdown-trigger:hover,
+.nav-dropdown-trigger.open {
+  color: #D4AF37;
+}
+
+.nav-dropdown-trigger:hover::after,
+.nav-dropdown-trigger.open::after {
+  transform: scaleX(1);
+}
+
+.nav-dropdown-chevron {
+  font-size: 0.5rem;
+  opacity: 0.8;
+  transition: transform 0.25s ease;
+}
+
+.nav-dropdown-trigger.open .nav-dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 140px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 31, 58, 0.15);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 100;
+}
+
+.nav-item-dropdown:hover .nav-dropdown,
+.nav-dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown li {
+  border-bottom: 1px solid rgba(11, 31, 58, 0.08);
+}
+
+.nav-dropdown li:last-child {
+  border-bottom: none;
+}
+
+.nav-dropdown li a {
+  display: block;
+  padding: 10px 16px;
+  white-space: nowrap;
+  border-radius: 0;
+}
+
+.nav-dropdown li a::after {
+  display: none;
+}
+
+/* ── Hamburger button (mobile) ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid #D4AF37;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 2px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.hamburger:hover {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: #0B1F3A;
+}
+
+.hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: #0B1F3A;
+  border-radius: 1px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar-brand {
+    display: none;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(90px + 7px); /* navbar height + border */
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: #ffffff;
+    background-image: none;
+    border-top: 1px solid #D4AF37;
+    border-bottom: 2px solid #0B1F3A;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+
+  .nav-links.active {
+    max-height: 320px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-links li a {
+    padding: 16px 32px;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid rgba(11, 31, 58, 0.12);
+    letter-spacing: 2px;
+  }
+
+  .nav-links li:last-child a {
+    border-bottom: none;
+  }
+
+  /* Mobile: Tracking dropdown inline */
+  .nav-item-dropdown {
+    display: block;
+  }
+
+  .nav-dropdown-trigger {
+    width: 100%;
+    justify-content: space-between;
+    padding: 16px 32px;
+    text-align: left;
+    border-bottom: 1px solid rgba(11, 31, 58, 0.12);
+  }
+
+  .nav-dropdown {
+    position: static;
+    min-width: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: rgba(11, 31, 58, 0.04);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .nav-dropdown.open {
+    max-height: 120px;
+  }
+
+  .nav-dropdown li a {
+    padding: 12px 32px 12px 48px;
+    font-size: 0.9rem;
+  }
+}

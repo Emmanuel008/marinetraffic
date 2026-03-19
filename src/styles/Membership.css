@@ -1,0 +1,111 @@
+/* ── Our Membership section ── */
+.membership {
+  background-color: #ffffff;
+  background-image: none;
+  padding: 48px 32px 56px;
+  position: relative;
+}
+
+.membership::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    #D4AF37 0px,
+    #c9a84c 6px,
+    #D4AF37 12px
+  );
+  opacity: 0.5;
+}
+
+.membership-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.membership-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  color: #0B1F3A;
+  margin: 0 0 14px;
+  letter-spacing: 0.5px;
+}
+
+.membership-rule {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+  margin: 0 auto 36px;
+}
+
+.membership-logos {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.membership-logo-wrap {
+  flex: 0 0 auto;
+  width: 220px;
+  height: 110px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(11, 31, 58, 0.18);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.membership-logo-wrap:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+  border-color: rgba(11, 31, 58, 0.35);
+}
+
+.membership-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(0.15);
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.membership-logo-wrap:hover .membership-logo {
+  filter: grayscale(0);
+}
+
+/* ── Responsive (keep one row, scroll if needed) ── */
+@media (max-width: 768px) {
+  .membership {
+    padding: 36px 20px 44px;
+  }
+
+  .membership-logos {
+    gap: 20px 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .membership-logo-wrap {
+    width: 190px;
+    height: 95px;
+    padding: 12px 14px;
+  }
+
+  .membership-logo {
+    width: 100%;
+    height: 100%;
+  }
+}

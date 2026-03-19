@@ -1,0 +1,210 @@
+/* ── Hero wrapper ── */
+.hero {
+  position: relative;
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  z-index: 0;
+}
+
+/* Dark navy gradient overlay for clear, bold headings */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+      105deg,
+      rgba(11, 31, 58, 0.92) 0%,
+      rgba(11, 31, 58, 0.78) 45%,
+      rgba(11, 31, 58, 0.5) 75%,
+      rgba(11, 31, 58, 0.2) 100%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 50%,
+      rgba(0, 0, 0, 0.4) 100%
+    );
+}
+
+/* ── Content panel ── */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding: 14px 64px 14px 72px;
+}
+
+/* ── Est. badge ── */
+.hero-badge {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #D4AF37;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  padding: 5px 16px;
+  margin-bottom: 28px;
+  background: rgba(212, 175, 55, 0.1);
+}
+
+/* ── Main title (single line, slightly smaller) ── */
+.hero-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  text-shadow: 2px 3px 16px rgba(0, 0, 0, 0.5);
+  margin-bottom: 28px;
+  white-space: nowrap;
+}
+
+/* ── Decorative rule ── */
+.hero-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.hero-rule span:not(.hero-rule-icon) {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #D4AF37, rgba(212, 175, 55, 0.3));
+}
+
+.hero-rule span:last-child {
+  background: linear-gradient(270deg, #D4AF37, rgba(212, 175, 55, 0.3));
+}
+
+.hero-rule-icon {
+  font-size: 1rem;
+  color: #D4AF37;
+  flex: none !important;
+  background: none !important;
+}
+
+/* ── Subtitle ── */
+.hero-subtitle {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.0;
+  margin-bottom: 20px;
+  letter-spacing: 0.3px;
+}
+
+/* ── Description ── */
+.hero-description {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(0.875rem, 1.35vw, 1rem);
+  color: #ffffff;
+  line-height: 1.5;
+  margin-bottom: 40px;
+  max-width: 560px;
+}
+
+/* ── CTA button / link ── */
+.hero-cta {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #0B1F3A;
+  background: linear-gradient(135deg, #D4AF37 0%, #E8C547 50%, #D4AF37 100%);
+  background-size: 200% auto;
+  padding: 14px 40px;
+  text-decoration: none;
+  border: 1px solid #D4AF37;
+  position: relative;
+  cursor: pointer;
+  transition: background-position 0.4s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 18px rgba(11, 31, 58, 0.25);
+}
+
+.hero-cta::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.hero-cta:hover {
+  background-position: right center;
+  box-shadow: 0 6px 28px rgba(212, 175, 55, 0.5);
+  transform: translateY(-2px);
+}
+
+.hero-cta:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .hero {
+    justify-content: center;
+    background-position: center 40%;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(11, 31, 58, 0.9) 0%,
+        rgba(11, 31, 58, 0.75) 60%,
+        rgba(11, 31, 58, 0.55) 100%
+      ),
+      radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.4) 100%);
+  }
+
+  .hero-content {
+    text-align: center;
+    padding: 14px 28px;
+    max-width: 100%;
+  }
+
+  .hero-title {
+    white-space: normal;
+  }
+
+  .hero-rule span:not(.hero-rule-icon) {
+    background: linear-gradient(90deg, rgba(139,105,20,0.2), #8b6914);
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: 50vh;
+  }
+
+  .hero-content {
+    padding: 50px 20px;
+  }
+
+  .hero-cta {
+    padding: 13px 30px;
+  }
+}

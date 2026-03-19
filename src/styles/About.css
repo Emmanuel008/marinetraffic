@@ -1,0 +1,173 @@
+/* ── Section wrapper ── */
+.about {
+  background-color: #F5F7FA;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  padding: 90px 32px;
+  position: relative;
+}
+
+/* Top rope border */
+.about::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    #D4AF37 0px,
+    #D4AF37 6px,
+    #D4AF37 12px
+  );
+  opacity: 0.5;
+}
+
+.about-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+/* ── Image side (same frame as Why Choose Us) ── */
+.about-image-wrap {
+  position: relative;
+}
+
+.about-image-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(11, 31, 58, 0.3);
+  box-shadow: 0 8px 32px rgba(11, 31, 58, 0.15);
+}
+
+.about-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  filter: sepia(8%) contrast(1.02);
+}
+
+/* ── Text side ── */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Small label above title */
+.about-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: none;
+  color: #D4AF37;
+  margin-bottom: 14px;
+}
+
+/* Section title */
+.about-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: #0B1F3A;
+  line-height: 1.25;
+  letter-spacing: 0.3px;
+  margin-bottom: 20px;
+}
+
+/* Gold rule */
+.about-divider {
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(90deg, #D4AF37, #D4AF37, #D4AF37);
+  margin-bottom: 24px;
+}
+
+/* Body paragraphs */
+.about-body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: #2c3e50;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.about-body:last-of-type {
+  margin-bottom: 32px;
+}
+
+/* CTA button */
+.about-cta {
+  display: inline-block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: none;
+  color: #0B1F3A;
+  background: linear-gradient(135deg, #D4AF37 0%, #e8c96a 50%, #D4AF37 100%);
+  background-size: 200% auto;
+  padding: 11px 32px;
+  text-decoration: none;
+  border: 1px solid #D4AF37;
+  position: relative;
+  transition: background-position 0.4s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 14px rgba(11, 31, 58, 0.3);
+}
+
+.about-cta::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+.about-cta:hover {
+  background-position: right center;
+  box-shadow: 0 6px 22px rgba(11, 31, 58, 0.5);
+  transform: translateY(-2px);
+}
+
+.about-cta:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .about-image {
+    height: 300px;
+  }
+
+  .about-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .about-divider {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .about {
+    padding: 60px 20px;
+  }
+
+  .about-image {
+    height: 240px;
+  }
+}

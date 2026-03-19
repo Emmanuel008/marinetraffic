@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Rafiki chat widget — smaller launcher icon and caption */
+#rafiki-chat-widget-container .rafiki-chat-launcher-label {
+  font-size: 11px !important;
+  padding: 6px 16px !important;
+}
+#rafiki-chat-widget-container .rafiki-chat-button {
+  width: 44px !important;
+  height: 44px !important;
+}
+#rafiki-chat-widget-container .rafiki-chat-button-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+#rafiki-chat-widget-container .rafiki-chat-button-inner {
+  padding: 5px !important;
+}

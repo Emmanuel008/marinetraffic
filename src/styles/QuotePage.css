@@ -1,0 +1,97 @@
+/* Request Quote full page */
+.quote-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.quote-page-main {
+  flex: 1;
+  padding: 20px 16px 28px;
+  background-color: #F5F7FA;
+  background-image: radial-gradient(circle at top left, rgba(212, 175, 55, 0.08), transparent 55%), radial-gradient(circle at bottom right, rgba(11, 31, 58, 0.1), transparent 60%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.quote-form-card {
+  background: transparent;
+  border-radius: 0;
+  max-width: 1024px;
+  width: 100%;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.quote-form-header {
+  padding: 10px 20px 0;
+  justify-content: flex-start;
+}
+
+.quote-form-header .quote-modal-title {
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  letter-spacing: 0.4px;
+}
+
+.quote-modal-intro {
+  margin-left: 20px;
+  margin-right: 20px;
+  margin-bottom: 14px;
+}
+
+.quote-modal-form {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.quote-form-alert {
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  border: 1px solid rgba(11, 31, 58, 0.12);
+}
+
+.quote-form-alert--sending {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.25);
+  color: #0B1F3A;
+}
+
+.quote-form-alert--sent {
+  background: rgba(16, 185, 129, 0.10);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #0B1F3A;
+}
+
+.quote-form-alert--error {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.30);
+  color: #0B1F3A;
+}
+
+@media (max-width: 560px) {
+  .quote-page-main {
+    padding: 32px 16px 48px;
+  }
+
+  .quote-form-header {
+    padding: 24px 20px 0;
+  }
+
+  .quote-form-header .quote-modal-title {
+    font-size: 1.4rem;
+  }
+
+  .quote-modal-intro,
+  .quote-modal-form {
+    margin: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

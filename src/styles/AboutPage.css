@@ -1,0 +1,390 @@
+/* ── Page wrapper ── */
+.about-page {
+  min-height: 100vh;
+  background-color: #F5F7FA;
+}
+
+/* ── Page hero banner ── */
+.ap-hero {
+  position: relative;
+  min-height: 42vh;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.ap-hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ap-hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.ap-hero-slide--active {
+  opacity: 1;
+  transform: translateY(0);
+  z-index: 1;
+}
+
+.ap-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 31, 58, 0.85) 0%,
+    rgba(11, 31, 58, 0.7) 100%
+  );
+}
+
+.ap-hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: left;
+  max-width: 720px;
+  padding-left: 72px;
+  padding-right: 32px;
+}
+
+.ap-hero-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #D4AF37;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.ap-hero-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.ap-hero-title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.ap-hero-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, #D4AF37, transparent);
+  margin: 0 0 20px 0;
+}
+
+.ap-hero-caption {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Main content ── */
+.ap-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+
+/* ── Shared section styles ── */
+.ap-section {
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(11, 31, 58, 0.15);
+}
+
+.ap-section:last-child {
+  border-bottom: none;
+}
+
+.ap-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #D4AF37;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.ap-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: #0B1F3A;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.ap-rule {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #D4AF37, #D4AF37, transparent);
+  margin-bottom: 24px;
+}
+
+.ap-rule--center {
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+}
+
+.ap-body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: #2c3e50;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+/* ── Overview section (Our Story) — reduced height ── */
+.ap-overview {
+  padding: 18px 0;
+}
+
+.ap-overview .ap-section-inner {
+  gap: 20px;
+}
+
+.ap-overview .ap-title {
+  margin-bottom: 10px;
+}
+
+.ap-overview .ap-rule {
+  margin-bottom: 14px;
+}
+
+.ap-overview .ap-body {
+  margin-bottom: 8px;
+  line-height: 1.7;
+}
+
+.ap-overview .ap-body:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Overview section ── */
+.ap-section-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.ap-image-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(11, 31, 58, 0.3);
+  box-shadow: 0 8px 32px rgba(28, 16, 8, 0.15);
+}
+
+.ap-video-frame {
+  position: relative;
+}
+
+.ap-video {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  filter: sepia(8%) contrast(1.02);
+}
+
+.ap-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  filter: sepia(8%) contrast(1.02);
+}
+
+/* ── Mission & Vision ── */
+.ap-mv {
+  background: transparent;
+}
+
+.ap-mv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.ap-mv-card {
+  background: linear-gradient(145deg, #0B1F3A, #2e1f0a);
+  border: 1px solid rgba(139,105,20,0.4);
+  padding: 40px 36px;
+  text-align: center;
+  position: relative;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ap-mv-card:hover {
+  border-color: #D4AF37;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+
+.ap-mv-icon {
+  font-size: 2rem;
+  color: #D4AF37;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.ap-mv-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.ap-mv-body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.05rem;
+  color: #a89060;
+  line-height: 1.8;
+  font-style: normal;
+}
+
+/* ── Core Values ── */
+.ap-section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.ap-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.ap-value-card {
+  background: #fff8e8;
+  border: 1px solid rgba(139,105,20,0.2);
+  padding: 32px 24px;
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ap-value-card:hover {
+  transform: translateY(-6px);
+  border-color: #D4AF37;
+  box-shadow: 0 12px 32px rgba(139,105,20,0.15);
+}
+
+.ap-value-icon-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #0B1F3A, #2e1f0a);
+  border: 2px solid #D4AF37;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ap-value-card:hover .ap-value-icon-wrap {
+  border-color: #D4AF37;
+  box-shadow: 0 4px 16px rgba(201,168,76,0.3);
+}
+
+.ap-value-icon {
+  font-size: 1.4rem;
+  color: #D4AF37;
+  display: flex;
+}
+
+.ap-value-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0B1F3A;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+
+.ap-value-desc {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1rem;
+  color: #5a6c7d;
+  line-height: 1.75;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .ap-hero-content {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .ap-section-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .ap-mv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ap-values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .ap-hero-content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .ap-hero-title-line {
+    white-space: normal;
+  }
+
+  .ap-main {
+    padding: 0 20px 60px;
+  }
+
+  .ap-section {
+    padding: 48px 0;
+  }
+
+  .ap-values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ap-image {
+    height: 260px;
+  }
+
+  .ap-video {
+    height: 260px;
+  }
+}

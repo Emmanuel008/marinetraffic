@@ -1,0 +1,266 @@
+/* ── Outer wrapper ── */
+.cta-wrap {
+  background-color: #F5F7FA;
+  padding: 40px 24px 32px;
+  position: relative;
+}
+
+.cta-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #0B1F3A 0px, #D4AF37 6px, #0B1F3A 12px);
+  opacity: 0.5;
+}
+
+/* ── Partner strip (no card) ── */
+.cta-banner {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 16px 0 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+  box-shadow: none;
+}
+
+/* ── Concentric circles — right decoration ── */
+.cta-circles {
+  display: none;
+}
+
+.cta-circles span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid rgba(212, 175, 55, 0.25);
+}
+
+.cta-circles span:nth-child(1) { width: 100px;  height: 100px;  border-color: rgba(212,175,55,0.45); }
+.cta-circles span:nth-child(2) { width: 180px;  height: 180px;  border-color: rgba(212,175,55,0.3); }
+.cta-circles span:nth-child(3) { width: 270px;  height: 270px;  border-color: rgba(212,175,55,0.2); }
+.cta-circles span:nth-child(4) { width: 360px;  height: 360px;  border-color: rgba(212,175,55,0.12); }
+.cta-circles span:nth-child(5) { width: 460px;  height: 460px;  border-color: rgba(212,175,55,0.06); }
+
+/* ── Left content ── */
+.cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
+}
+
+/* ── Partnership section ── */
+.cta-banner--partnership {
+  justify-content: center;
+  text-align: center;
+}
+
+.cta-partnership {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.cta-title--partnership {
+  margin-bottom: 18px;
+}
+
+.cta-partner-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 32px 40px;
+}
+
+.cta-partner-logo-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.cta-partner-logo {
+  width: 210px;
+  height: 120px;
+  object-fit: contain;
+  filter: grayscale(20%);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.cta-partner-logo-wrap:hover .cta-partner-logo {
+  filter: grayscale(0%);
+  transform: translateY(-3px);
+}
+
+/* Lightbox for enlarged partner logo */
+.partner-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+
+.partner-lightbox {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.35);
+  max-width: 520px;
+  width: 90%;
+}
+
+.partner-lightbox-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.cta-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: #0B1F3A;
+  line-height: 1.2;
+  letter-spacing: 0.4px;
+  margin-bottom: 14px;
+  text-shadow: none;
+}
+
+.cta-subtitle {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: #ffffff;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+/* ── Action buttons row ── */
+.cta-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Shared button base */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 50px;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+button.cta-btn {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Dot indicator (mimics the screenshot's pill dot) */
+.cta-btn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Primary — gold */
+.cta-btn--primary {
+  background: linear-gradient(135deg, #D4AF37, #E8C547, #D4AF37);
+  background-size: 200% auto;
+  color: #0B1F3A;
+  border: 1px solid #D4AF37;
+  box-shadow: 0 4px 16px rgba(11,31,58,0.3);
+}
+
+.cta-btn--primary .cta-btn-dot {
+  background: #0B1F3A;
+  opacity: 0.5;
+}
+
+.cta-btn--primary:hover {
+  background-position: right center;
+  box-shadow: 0 8px 28px rgba(212,175,55,0.5);
+  transform: translateY(-2px);
+}
+
+/* Secondary — outlined */
+.cta-btn--secondary {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(212,175,55,0.6);
+  box-shadow: none;
+}
+
+.cta-btn--secondary .cta-btn-dot {
+  background: #D4AF37;
+  opacity: 0.8;
+}
+
+.cta-btn--secondary:hover {
+  background: rgba(212,175,55,0.12);
+  border-color: #D4AF37;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(212,175,55,0.2);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .cta-banner {
+    padding: 24px 0 8px;
+    align-items: center;
+  }
+
+  .cta-partner-logos {
+    gap: 24px 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta-wrap {
+    padding: 32px 16px;
+  }
+
+  .cta-banner {
+    padding: 20px 0 4px;
+  }
+
+  .cta-actions {
+    flex-direction: column;
+  }
+
+  .cta-btn {
+    justify-content: center;
+  }
+
+  .cta-partner-logos {
+    gap: 16px 20px;
+  }
+}

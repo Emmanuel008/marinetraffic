@@ -1,0 +1,256 @@
+/* ── Page wrapper ── */
+.process-page {
+  min-height: 100vh;
+  background-color: #f5ead0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* ── Hero ── */
+.pp-hero {
+  position: relative;
+  height: 220px;
+  background-size: cover;
+  background-position: center 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pp-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10,8,4,0.78), rgba(10,8,4,0.6));
+}
+
+.pp-hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.pp-hero-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #D4AF37;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.pp-hero-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.pp-hero-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+  margin: 0 auto;
+}
+
+/* ── Main ── */
+.pp-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+
+/* ── Intro block ── */
+.pp-intro-block {
+  text-align: center;
+  padding: 48px 0 32px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.pp-intro-text {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  color: #2c3e50;
+  line-height: 1.85;
+}
+
+/* ── Step section ── */
+.pp-step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 56px 0 0;
+  position: relative;
+}
+
+/* Alternate image side */
+.pp-step--reverse {
+  direction: rtl;
+}
+.pp-step--reverse > * {
+  direction: ltr;
+}
+
+/* ── Image side (same frame as About / Why Choose Us) ── */
+.pp-img-wrap {
+  position: relative;
+}
+
+.pp-img-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(139, 105, 20, 0.3);
+  box-shadow: 0 8px 32px rgba(28, 16, 8, 0.15);
+  position: relative;
+}
+
+.pp-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  filter: sepia(8%) contrast(1.02);
+}
+
+/* Step number overlay on image */
+.pp-img-num {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 2;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: rgba(201,168,76,0.25);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Content side ── */
+.pp-step-content {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.pp-step-icon-wrap {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #0B1F3A, #2e1f0a);
+  border: 2px solid #D4AF37;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(139,105,20,0.25);
+  margin-top: 4px;
+}
+
+.pp-step-icon {
+  font-size: 1.3rem;
+  color: #D4AF37;
+  display: flex;
+}
+
+.pp-step-meta {
+  flex: 1;
+}
+
+.pp-step-num-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #D4AF37;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.pp-step-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  color: #0B1F3A;
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.pp-step-rule {
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, #D4AF37, #D4AF37, transparent);
+  margin-bottom: 16px;
+}
+
+.pp-step-desc {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  color: #2c3e50;
+  line-height: 1.85;
+}
+
+/* ── Connector between steps ── */
+.pp-connector {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0 0;
+  gap: 4px;
+}
+
+.pp-connector-line {
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, #D4AF37, rgba(139,105,20,0.2));
+}
+
+.pp-connector-arrow {
+  font-size: 1.2rem;
+  color: #D4AF37;
+  line-height: 1;
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .pp-step {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 0 0;
+  }
+
+  .pp-step--reverse {
+    direction: ltr;
+  }
+
+  .pp-img {
+    height: 240px;
+  }
+
+  .pp-connector {
+    padding: 16px 0 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .pp-main {
+    padding: 0 20px 60px;
+  }
+
+  .pp-step-content {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pp-img {
+    height: 200px;
+  }
+}
